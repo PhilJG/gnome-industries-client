@@ -6,7 +6,7 @@ import Input from "./Input";
 import LoadingSpinner from "./LoadingSpinner";
 import { CheckCircle, Star, Leaf, Award, ArrowRight } from "lucide-react";
 
-const OnboardingSurvey = ({ onComplete }) => {
+const OnboardingSurvey = ({ onComplete, onBackToMain }) => {
   const { user, updateUser } = useAuth();
   const { triggerCelebration, triggerPointsEarned } = useConfetti();
   const [currentStep, setCurrentStep] = useState(0);
@@ -327,59 +327,102 @@ const OnboardingSurvey = ({ onComplete }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50 flex items-center justify-center p-4">
-      <div className="max-w-2xl w-full">
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          {/* Progress Bar */}
-          <div className="mb-8">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium text-gray-700">
-                Step {currentStep + 1} of {steps.length}
-              </span>
-              <span className="text-sm text-gray-500">
-                {Math.round(((currentStep + 1) / steps.length) * 100)}%
-              </span>
-            </div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div
-                className="bg-gradient-to-r from-primary-500 to-secondary-500 h-2 rounded-full transition-all duration-300"
-                style={{
-                  width: `${((currentStep + 1) / steps.length) * 100}%`,
-                }}
-              />
-            </div>
+    <div className="min-h-screen bg-gray-50">
+      {/* Toolbar */}
+      <div className="bg-white shadow-sm border-b p-4">
+        <div className="max-w-4xl mx-auto flex items-center justify-between">
+          <div className="flex items-center">
+            <button
+              onClick={onBackToMain}
+              className="mr-4 p-2 hover:bg-gray-100 rounded-full transition-colors"
+              title="Back to main page"
+            >
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+            </button>
+            <h1 className="text-xl font-semibold text-gray-800">
+              Onboarding Survey
+            </h1>
           </div>
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center">
+              <span className="text-white font-semibold text-sm">
+                {user?.firstName?.charAt(0) || "U"}
+              </span>
+            </div>
+            <span className="text-sm font-medium text-gray-700">
+              {user?.firstName || "User"}
+            </span>
+          </div>
+        </div>
+      </div>
 
-          {/* Step Content */}
-          <div className="mb-8">{renderStepContent()}</div>
+      {/* Survey Content */}
+      <div className="flex items-center justify-center p-4 min-h-[calc(100vh-80px)]">
+        <div className="max-w-2xl w-full">
+          <div className="bg-white rounded-2xl shadow-xl p-8">
+            {/* Progress Bar */}
+            <div className="mb-8">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-gray-700">
+                  Step {currentStep + 1} of {steps.length}
+                </span>
+                <span className="text-sm text-gray-500">
+                  {Math.round(((currentStep + 1) / steps.length) * 100)}%
+                </span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div
+                  className="bg-gradient-to-r from-primary-500 to-secondary-500 h-2 rounded-full transition-all duration-300"
+                  style={{
+                    width: `${((currentStep + 1) / steps.length) * 100}%`,
+                  }}
+                />
+              </div>
+            </div>
 
-          {/* Navigation */}
-          <div className="flex justify-between">
-            <Button
-              variant="outline"
-              onClick={handleBack}
-              disabled={currentStep === 0}
-            >
-              Back
-            </Button>
+            {/* Step Content */}
+            <div className="mb-8">{renderStepContent()}</div>
 
-            <Button
-              onClick={handleNext}
-              loading={loading}
-              disabled={loading}
-              className="flex items-center"
-            >
-              {loading ? (
-                <LoadingSpinner size="sm" />
-              ) : currentStep === steps.length - 1 ? (
-                "Get Started!"
-              ) : (
-                <>
-                  Next
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </>
-              )}
-            </Button>
+            {/* Navigation */}
+            <div className="flex justify-between">
+              <Button
+                variant="outline"
+                onClick={handleBack}
+                disabled={currentStep === 0}
+              >
+                Back
+              </Button>
+
+              <Button
+                onClick={handleNext}
+                loading={loading}
+                disabled={loading}
+                className="flex items-center"
+              >
+                {loading ? (
+                  <LoadingSpinner size="sm" />
+                ) : currentStep === steps.length - 1 ? (
+                  "Get Started!"
+                ) : (
+                  <>
+                    Next
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </>
+                )}
+              </Button>
+            </div>
           </div>
         </div>
       </div>

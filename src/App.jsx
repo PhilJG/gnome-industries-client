@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import Welcome from "./pages/Welcome";
 import TestPage from "./pages/TestPage";
 import OnboardingSurvey from "./components/OnboardingSurvey";
+import Discovery from "./pages/Discovery";
 import LoadingSpinner from "./components/LoadingSpinner";
 
 // App content component that uses auth context
@@ -19,9 +20,6 @@ const AppContent = () => {
     }
   }, [isAuthenticated, user]);
 
-  // For testing: show onboarding for any authenticated user
-  const showOnboardingForTesting = isAuthenticated && user;
-
   // Show loading spinner while checking authentication
   if (loading) {
     return (
@@ -34,14 +32,17 @@ const AppContent = () => {
     );
   }
 
-  // Show onboarding survey for new users (or for testing)
-  if (showOnboarding || showOnboardingForTesting) {
+  // Show onboarding survey for new users
+  if (showOnboarding) {
     return (
       <OnboardingSurvey
         onComplete={() => {
           setShowOnboarding(false);
           // Mark onboarding as completed
           // This would typically be saved to the backend
+        }}
+        onBackToMain={() => {
+          setShowOnboarding(false);
         }}
       />
     );
@@ -125,31 +126,8 @@ const AppContent = () => {
     );
   }
 
-  // User dashboard
-  return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-white shadow-sm border-b p-4">
-        <div className="max-w-4xl mx-auto flex justify-between items-center">
-          <h1 className="text-xl font-semibold">User Dashboard</h1>
-          <button
-            onClick={() => setShowTestPage(true)}
-            className="px-4 py-2 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 text-sm"
-          >
-            Test Page
-          </button>
-        </div>
-      </div>
-      <div className="flex items-center justify-center min-h-[calc(100vh-80px)]">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">
-            User Dashboard
-          </h1>
-          <p className="text-gray-600 mb-4">Welcome, Customer!</p>
-          <p className="text-sm text-gray-500">User dashboard coming soon...</p>
-        </div>
-      </div>
-    </div>
-  );
+  // User dashboard - show Discovery page for regular users
+  return <Discovery />;
 };
 
 // Main App component with AuthProvider
