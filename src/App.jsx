@@ -4,6 +4,7 @@ import Welcome from "./pages/Welcome";
 import TestPage from "./pages/TestPage";
 import OnboardingSurvey from "./components/OnboardingSurvey";
 import Discovery from "./pages/Discovery";
+import NFCTestPage from "./pages/NFCTestPage";
 import LoadingSpinner from "./components/LoadingSpinner";
 
 // App content component that uses auth context
@@ -11,6 +12,7 @@ const AppContent = () => {
   const { isAuthenticated, user, userType, loading } = useAuth();
   const [currentPage, setCurrentPage] = useState("welcome");
   const [showTestPage, setShowTestPage] = useState(false);
+  const [showNFCTest, setShowNFCTest] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
 
   // Check if user needs onboarding
@@ -68,6 +70,26 @@ const AppContent = () => {
     );
   }
 
+  // Show NFC test page if enabled
+  if (showNFCTest) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <div className="bg-white shadow-sm border-b p-4">
+          <div className="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 className="text-xl font-semibold">NFC Test Center</h1>
+            <button
+              onClick={() => setShowNFCTest(false)}
+              className="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300"
+            >
+              Back to App
+            </button>
+          </div>
+        </div>
+        <NFCTestPage />
+      </div>
+    );
+  }
+
   // Show welcome page if not authenticated
   if (!isAuthenticated) {
     return (
@@ -81,6 +103,12 @@ const AppContent = () => {
                 className="px-4 py-2 bg-green-100 text-green-700 rounded hover:bg-green-200 text-sm"
               >
                 Onboarding
+              </button>
+              <button
+                onClick={() => setShowNFCTest(true)}
+                className="px-4 py-2 bg-purple-100 text-purple-700 rounded hover:bg-purple-200 text-sm"
+              >
+                NFC Test
               </button>
               <button
                 onClick={() => setShowTestPage(true)}
@@ -103,12 +131,20 @@ const AppContent = () => {
         <div className="bg-white shadow-sm border-b p-4">
           <div className="max-w-4xl mx-auto flex justify-between items-center">
             <h1 className="text-xl font-semibold">Vendor Dashboard</h1>
-            <button
-              onClick={() => setShowTestPage(true)}
-              className="px-4 py-2 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 text-sm"
-            >
-              Test Page
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setShowNFCTest(true)}
+                className="px-4 py-2 bg-purple-100 text-purple-700 rounded hover:bg-purple-200 text-sm"
+              >
+                NFC Test
+              </button>
+              <button
+                onClick={() => setShowTestPage(true)}
+                className="px-4 py-2 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 text-sm"
+              >
+                Test Page
+              </button>
+            </div>
           </div>
         </div>
         <div className="flex items-center justify-center min-h-[calc(100vh-80px)]">
